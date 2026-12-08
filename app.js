@@ -1,4 +1,5 @@
 const CHAVE = "agenda-lab-reservas";
+const CHAVE_PROFESSOR = "agenda-lab-professor";
 const $ = (id) => document.getElementById(id);
 let selecao = null;
 let recursoSelecionado = null;
@@ -98,7 +99,52 @@ function desenharDias() {
   }
 }
 
+function lerProfessor() {
+  try { return localStorage.getItem(CHAVE_PROFESSOR) || ""; }
+  catch { return ""; }
+}
+
+function salvarProfessor(nome) {
+  try {
+    if (nome) localStorage.setItem(CHAVE_PROFESSOR, nome);
+    else localStorage.removeItem(CHAVE_PROFESSOR);
+  } catch {}
+}
+
+function desenharPerfil() {
+  const perfil = $("perfil");
+  perfil.replaceChildren();
+  const nome = lerProfessor();
+
+  if (nome) {
+    const span = elemento("span", nome);
+    span.className = "perfil-nome";
+    const sair = elemento("button", "Sair");
+    sair.type = "button";
+    sair.className = "perfil-btn";
+    sair.onclick = () => {
+      salvarProfessor("");
+      desenharPerfil();
+    };
+    perfil.append(span, sair);
+    return;
+  }
+
+  const entrar = elemento("button", "Entrar");
+  entrar.type = "button";
+  entrar.className = "perfil-btn";
+  entrar.onclick = () => {
+    const digitado = prompt("Nome do(a) professor(a):");
+    if (digitado && digitado.trim()) {
+      salvarProfessor(digitado.trim());
+      desenharPerfil();
+    }
+  };
+  perfil.append(entrar);
+}
+
 function desenhar() {
+  desenharPerfil();
   desenharDias();
   const grade = $("grade");
   grade.replaceChildren();
@@ -174,6 +220,9 @@ function desenharHorarios(aulas) {
     if (recurso.total) texto = resta > 0 ? `${resta} livres` : "Esgotado";
     else if (reservas.length) texto = reservas[0].turma;
 
+    const slot = elemento("div");
+    slot.className = "slot-aula";
+
     const botao = elemento("button");
     botao.type = "button";
     botao.className = resta <= 0 ? "ocupado" : resta < (recurso.total || 1) ? "parcial" : "livre";
@@ -186,8 +235,24 @@ function desenharHorarios(aulas) {
     const statusAula = elemento("span", texto);
     statusAula.className = "aula-status";
     botao.append(nomeAula, statusAula);
+    slot.append(botao);
 
-    gradeAulas.append(botao);
+    if (reservas.length > 0) {
+      const alvo = reservas[reservas.length - 1];
+      const x = elemento("button", "✕");
+      x.type = "button";
+      x.className = "aula-cancelar";
+      x.setAttribute("aria-label", `Cancelar reserva de ${alvo.turma}`);
+      x.title = `Cancelar reserva (${alvo.turma} · ${alvo.professor})`;
+      x.onclick = () => {
+        if (!confirm(`Cancelar a reserva de ${alvo.turma} (${alvo.professor})?`)) return;
+        salvar(ler().filter((r) => r.id !== alvo.id));
+        desenhar();
+      };
+      slot.append(x);
+    }
+
+    gradeAulas.append(slot);
   }
 
   painel.append(gradeAulas);
@@ -201,6 +266,7 @@ function criarItemReserva(r, mostrarData) {
   const item = elemento("li");
   item.append(elemento("span", `${prefixo}${r.aula} · ${recurso.nome}${qtd} · ${r.turma} · ${r.professor}`));
   const cancelar = elemento("button", "Cancelar");
+  cancelar.type = "button";
   cancelar.className = "secundario";
   cancelar.onclick = () => {
     if (!confirm("Cancelar esta reserva?")) return;
@@ -250,6 +316,8 @@ function desenharSemana() {
 function abrir(recurso, aula) {
   selecao = { recurso, aula };
   $("formulario").reset();
+  const prof = lerProfessor();
+  if (prof) $("professor").value = prof;
   $("erro").textContent = "";
   const data = $("data").value.split("-").reverse().join("/");
   $("resumo").textContent = `${recurso.nome} · ${data} · ${$("turno").value}, ${aula}`;
@@ -279,6 +347,7 @@ $("formulario").onsubmit = (evento) => {
     data: $("data").value, turno: $("turno").value, aula,
     recurso: recurso.id, professor, turma, quantidade,
   }]);
+  if (!lerProfessor()) salvarProfessor(professor);
   $("janela").close();
   desenhar();
 };
