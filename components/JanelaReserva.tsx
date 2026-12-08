@@ -33,8 +33,8 @@ export default function JanelaReserva({ selecao, data, turno, aoFechar, aoSalvar
   async function enviar(evento: FormEvent) {
     evento.preventDefault();
     if (!supabase) return;
-    if (!professor.trim() || !turma.trim()) {
-      setErro("Preencha o professor e a turma.");
+    if (!professor.trim()) {
+      setErro("Preencha o nome do professor.");
       return;
     }
 
@@ -49,7 +49,7 @@ export default function JanelaReserva({ selecao, data, turno, aoFechar, aoSalvar
     // Tudo em um só envio: se uma data tiver conflito, nenhuma é gravada.
     const { error } = await supabase.from("reservas").insert(datas.map((dia) => ({
       data: dia, turno, aula, recurso: recurso.id, serie,
-      professor: professor.trim(), turma: turma.trim(),
+      professor: professor.trim(), turma: turma.trim() || "Sem turma",
       quantidade: porQuantidade ? Number(quantidade) : 1,
     })));
     setEnviando(false);
@@ -69,8 +69,8 @@ export default function JanelaReserva({ selecao, data, turno, aoFechar, aoSalvar
             onChange={(e) => setProfessor(e.target.value)} />
         </label>
         <label>
-          Turma
-          <input required maxLength={30} placeholder="Ex.: 7º B" value={turma}
+          Turma (opcional)
+          <input maxLength={30} placeholder="Ex.: 7º B" value={turma}
             onChange={(e) => setTurma(e.target.value)} />
         </label>
         {porQuantidade && (

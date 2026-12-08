@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { diaMes, hoje, inicioDaSemana, nomeDoDia, somarDias, TURNOS } from "../lib/agenda";
+import { diaMes, hoje, inicioDaSemana, nomeDoDia, somarDias, TURNOS, turmaOuProfessor } from "../lib/agenda";
 import { supabase } from "../lib/supabase";
 import type { Recurso, Reserva, Selecao } from "../lib/tipos";
+import Lista from "./Lista";
 import JanelaReserva from "./JanelaReserva";
 
 // O visitante não pode ler a coluna "usuario", por isso as colunas são listadas.
@@ -75,11 +76,17 @@ export default function Agenda({ admin }: { admin: boolean }) {
   // Cancela esta data e as próximas da mesma reserva fixa.
   async function cancelarFixa(r: Reserva) {
     if (!supabase || !r.serie) return;
-    if (!confirm(`Cancelar a reserva fixa de ${r.turma} a partir de ${diaMes(r.data)}?`)) return;
+    if (!confirm(`Cancelar a reserva fixa de ${turmaOuProfessor(r.turma, r.professor)} a partir de ${diaMes(r.data)}?`)) return;
     const { error } = await supabase.from("reservas").delete().eq("serie", r.serie).gte("data", r.data);
     if (error) alert("Não foi possível cancelar a reserva fixa.");
     recarregar();
   }
+
+  // "turma · professor", ou só o professor quando não há turma.
+  const quem = (r: Reserva) => {
+    const turma = turmaOuProfessor(r.turma, r.professor);
+    return turma === r.professor ? r.professor : `${turma} · ${r.professor}`;
+  };
 
   function item(r: Reserva, mostrarData: boolean) {
     const recurso = recursos.find((x) => x.id === r.recurso);
@@ -88,7 +95,7 @@ export default function Agenda({ admin }: { admin: boolean }) {
     const qtd = recurso.total > 1 ? ` (${r.quantidade})` : "";
     return (
       <li key={r.id}>
-        <span>{`${prefixo}${r.aula}ª aula · ${recurso.nome}${qtd} · ${r.turma} · ${r.professor}${r.serie ? " · fixa" : ""}`}</span>
+        <span>{`${prefixo}${r.aula}ª aula · ${recurso.nome}${qtd} · ${quem(r)}${r.serie ? " · fixa" : ""}`}</span>
         {admin && (
           <div className="botoes">
             <button type="button" className="secundario" onClick={() => cancelar(r.id)}>Cancelar</button>
@@ -170,7 +177,10 @@ export default function Agenda({ admin }: { admin: boolean }) {
                   const resta = livres(aberto, aula);
                   let texto = "Livre";
                   if (aberto.total > 1) texto = resta > 0 ? `${resta} livres` : "Esgotado";
-                  else if (resta <= 0) texto = doHorario(aberto, aula)[0].turma;
+                  else if (resta <= 0) {
+                    const ocupa = doHorario(aberto, aula)[0];
+                    texto = turmaOuProfessor(ocupa.turma, ocupa.professor);
+                  }
                   // O X cancela a reserva mais recente deste horário.
                   const alvo = admin ? doHorario(aberto, aula).sort((x, y) => y.id - x.id)[0] : undefined;
                   return (
@@ -185,9 +195,9 @@ export default function Agenda({ admin }: { admin: boolean }) {
                       </button>
                       {alvo && (
                         <button type="button" className="aula-cancelar"
-                          aria-label={`Cancelar reserva de ${alvo.turma}`}
-                          title={`Cancelar reserva (${alvo.turma} · ${alvo.professor})`}
-                          onClick={() => cancelar(alvo.id, `Cancelar a reserva de ${alvo.turma} (${alvo.professor})?`)}>
+                          aria-label={`Cancelar reserva de ${turmaOuProfessor(alvo.turma, alvo.professor)}`}
+                          title={`Cancelar reserva (${quem(alvo)})`}
+                          onClick={() => cancelar(alvo.id, `Cancelar a reserva de ${quem(alvo)}?`)}>
                           ✕
                         </button>
                       )}
@@ -199,16 +209,10 @@ export default function Agenda({ admin }: { admin: boolean }) {
           )}
 
           <h2>Reservas do dia</h2>
-          <ul>
-            {!doDia.length && <li>Nenhuma reserva neste turno.</li>}
-            {doDia.map((r) => item(r, false))}
-          </ul>
+          <Lista itens={doDia.map((r) => item(r, false))} vazio="Nenhuma reserva neste turno." />
 
           <h2>{`Agendamentos da semana (${diaMes(inicio)} a ${diaMes(sexta)})`}</h2>
-          <ul>
-            {!daSemana.length && <li>Nenhuma reserva nesta semana.</li>}
-            {daSemana.map((r) => item(r, true))}
-          </ul>
+          <Lista itens={daSemana.map((r) => item(r, true))} vazio="Nenhuma reserva nesta semana." />
         </>
       )}
 

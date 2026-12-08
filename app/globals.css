@@ -695,3 +695,5 @@ main { width: 100%; flex: 1; }
 .rodape-papel { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85; }
 .rodape-pessoa a { color: #ffe08a; font-size: 0.85rem; }
 .rodape-escola { margin: 16px 0 0; font-size: 0.8rem; opacity: 0.8; }
+
+.ver-tudo { display: block; margin: 8px auto 0; }

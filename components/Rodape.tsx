@@ -16,7 +16,7 @@ export default function Rodape() {
             </a>
           </div>
           <div className="rodape-pessoa">
-            <span className="rodape-papel">Aluna</span>
+            <span className="rodape-papel">Aluna · 3º A</span>
             <strong>Hiasmym Thaina</strong>
           </div>
         </div>

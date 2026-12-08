@@ -1,6 +1,11 @@
 // Quantidade de aulas em cada turno (máximo 10).
 export const TURNOS: Record<string, number> = { "Manhã": 6, "Tarde": 6 };
 
+// Sem turma informada, o que aparece no lugar é o nome do professor.
+export function turmaOuProfessor(turma: string, professor: string): string {
+  return turma === "Sem turma" ? professor : turma;
+}
+
 export function hoje(): string {
   const d = new Date();
   const dois = (n: number) => String(n).padStart(2, "0");
