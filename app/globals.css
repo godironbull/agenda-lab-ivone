@@ -683,3 +683,15 @@ main.tela-admin { max-width: none; min-height: 100vh; min-height: 100dvh; displa
 .cartao-admin #login { width: 100%; max-width: none; margin: 0; text-align: left; }
 .cartao-admin #login h2 { text-align: center; font-size: 1rem; }
 .cartao-admin a { color: #14466b; font-size: 0.9rem; }
+
+/* Rodapé: fica no fim da tela mesmo com pouco conteúdo */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { width: 100%; flex: 1; }
+.rodape { margin-top: 32px; background: #14466b; color: #fff; border-top: 5px solid #ffc928; padding: 24px 16px 18px; text-align: center; }
+.rodape-conteudo { max-width: 960px; margin: 0 auto; }
+.rodape-titulo { margin: 0 0 14px; font-size: 1.05rem; font-weight: 700; color: #ffc928; }
+.rodape-equipe { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.rodape-pessoa { display: flex; flex-direction: column; gap: 3px; padding: 12px; border-radius: 10px; background: rgb(255 255 255 / 0.1); }
+.rodape-papel { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85; }
+.rodape-pessoa a { color: #ffe08a; font-size: 0.85rem; }
+.rodape-escola { margin: 16px 0 0; font-size: 0.8rem; opacity: 0.8; }

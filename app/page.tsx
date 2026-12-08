@@ -2,6 +2,7 @@
 
 import Agenda from "../components/Agenda";
 import Cabecalho from "../components/Cabecalho";
+import Rodape from "../components/Rodape";
 import { supabase } from "../lib/supabase";
 import { useAdmin } from "../lib/useAdmin";
 
@@ -16,6 +17,7 @@ export default function Pagina() {
           ? <Agenda admin={Boolean(admin)} />
           : <p className="aviso">Falta configurar o Supabase (veja o README).</p>}
       </main>
+      <Rodape />
     </>
   );
 }
