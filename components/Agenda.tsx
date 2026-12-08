@@ -6,7 +6,7 @@ import { supabase } from "../lib/supabase";
 import type { Perfil, Recurso, Reserva, Selecao } from "../lib/tipos";
 import JanelaReserva from "./JanelaReserva";
 
-export default function Agenda({ perfil, aoSair }: { perfil: Perfil; aoSair: () => void }) {
+export default function Agenda({ perfil }: { perfil: Perfil }) {
   const [data, setData] = useState(hoje);
   const [turno, setTurno] = useState(Object.keys(TURNOS)[0]);
   const [recursos, setRecursos] = useState<Recurso[]>([]);
@@ -62,8 +62,10 @@ export default function Agenda({ perfil, aoSair }: { perfil: Perfil; aoSair: () 
 
   const aberto = recursos.find((r) => r.id === recursoAberto);
 
-  async function cancelar(id: number) {
-    if (!supabase || !confirm("Cancelar esta reserva?")) return;
+  const podeCancelar = (r: Reserva) => perfil.admin || r.usuario === perfil.id;
+
+  async function cancelar(id: number, pergunta = "Cancelar esta reserva?") {
+    if (!supabase || !confirm(pergunta)) return;
     const { error } = await supabase.from("reservas").delete().eq("id", id);
     if (error) alert("Não foi possível cancelar a reserva.");
     recarregar();
@@ -77,7 +79,7 @@ export default function Agenda({ perfil, aoSair }: { perfil: Perfil; aoSair: () 
     return (
       <li key={r.id}>
         <span>{`${prefixo}${r.aula}ª aula · ${recurso.nome}${qtd} · ${r.turma} · ${r.professor}`}</span>
-        {(perfil.admin || r.usuario === perfil.id) && (
+        {podeCancelar(r) && (
           <button type="button" className="secundario" onClick={() => cancelar(r.id)}>Cancelar</button>
         )}
       </li>
@@ -86,11 +88,6 @@ export default function Agenda({ perfil, aoSair }: { perfil: Perfil; aoSair: () 
 
   return (
     <>
-      <div className="usuario">
-        <span>{perfil.nome}</span>
-        <button type="button" className="secundario" onClick={aoSair}>Sair</button>
-      </div>
-
       <div className="filtros">
         <label>
           Data
@@ -157,15 +154,27 @@ export default function Agenda({ perfil, aoSair }: { perfil: Perfil; aoSair: () 
                   let texto = "Livre";
                   if (aberto.total > 1) texto = resta > 0 ? `${resta} livres` : "Esgotado";
                   else if (resta <= 0) texto = doHorario(aberto, aula)[0].turma;
+                  // O X cancela a reserva mais recente que este usuário pode cancelar.
+                  const alvo = doHorario(aberto, aula).filter(podeCancelar).sort((x, y) => y.id - x.id)[0];
                   return (
-                    <button key={aula} type="button"
-                      className={resta <= 0 ? "ocupado" : resta < aberto.total ? "parcial" : "livre"}
-                      disabled={resta <= 0 || data < hoje()}
-                      aria-label={`${aberto.nome}, ${aula}ª aula: ${texto}`}
-                      onClick={() => setSelecao({ recurso: aberto, aula, livres: resta })}>
-                      <span className="aula-nome">{aula}ª aula</span>
-                      <span className="aula-status">{texto}</span>
-                    </button>
+                    <div key={aula} className="slot-aula">
+                      <button type="button"
+                        className={resta <= 0 ? "ocupado" : resta < aberto.total ? "parcial" : "livre"}
+                        disabled={resta <= 0 || data < hoje()}
+                        aria-label={`${aberto.nome}, ${aula}ª aula: ${texto}`}
+                        onClick={() => setSelecao({ recurso: aberto, aula, livres: resta })}>
+                        <span className="aula-nome">{aula}ª aula</span>
+                        <span className="aula-status">{texto}</span>
+                      </button>
+                      {alvo && (
+                        <button type="button" className="aula-cancelar"
+                          aria-label={`Cancelar reserva de ${alvo.turma}`}
+                          title={`Cancelar reserva (${alvo.turma} · ${alvo.professor})`}
+                          onClick={() => cancelar(alvo.id, `Cancelar a reserva de ${alvo.turma} (${alvo.professor})?`)}>
+                          ✕
+                        </button>
+                      )}
+                    </div>
                   );
                 })}
               </div>

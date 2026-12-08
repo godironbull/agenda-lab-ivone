@@ -16,13 +16,45 @@ header {
   padding: 18px 16px;
 }
 
-.topo-marca {
+.topo-conteudo {
   max-width: 960px;
   margin: 0 auto;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.topo-marca {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
   gap: 14px;
+}
+
+.topo-perfil {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.perfil-nome {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+button.perfil-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.65);
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+button.perfil-btn:hover {
+  background: rgb(255 255 255 / 0.14);
 }
 
 .logo {
@@ -307,15 +339,44 @@ button.card-recurso.ativo {
   gap: 8px;
 }
 
-.grade-aulas button {
+.slot-aula {
+  position: relative;
+  display: flex;
+}
+
+.grade-aulas .slot-aula > button:first-child {
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2px;
-  padding: 7px 4px;
+  padding: 7px 22px;
   font-size: 0.82rem;
   line-height: 1.2;
+}
+
+button.aula-cancelar {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.85);
+  color: #8a1c1c;
+  border: 1px solid #e6a8a8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button.aula-cancelar:hover {
+  background: #fbdcdc;
 }
 
 .aula-nome {
@@ -394,8 +455,21 @@ dialog label {
     padding: 12px;
   }
 
+  .topo-conteudo {
+    gap: 10px;
+  }
+
   .topo-marca {
     gap: 10px;
+  }
+
+  .perfil-nome {
+    font-size: 0.82rem;
+  }
+
+  button.perfil-btn {
+    padding: 4px 10px;
+    font-size: 0.78rem;
   }
 
   .logo {
@@ -555,9 +629,15 @@ button.dia-btn.ativo .dia-qtd {
     gap: 6px;
   }
 
-  .grade-aulas button {
-    padding: 6px 4px;
+  .grade-aulas .slot-aula > button:first-child {
+    padding: 6px 20px;
     font-size: 0.78rem;
+  }
+
+  button.aula-cancelar {
+    width: 18px;
+    height: 18px;
+    font-size: 0.68rem;
   }
 
   .aula-nome {
@@ -581,6 +661,5 @@ button.dia-btn.ativo .dia-qtd {
   }
 }
 
-/* Login e usuário */
+/* Login */
 #login { max-width: 340px; margin: 24px auto; display: flex; flex-direction: column; gap: 12px; }
-.usuario { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-bottom: 12px; }

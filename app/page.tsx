@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Agenda from "../components/Agenda";
+import Cabecalho from "../components/Cabecalho";
 import Login from "../components/Login";
 import { supabase } from "../lib/supabase";
 import type { Perfil } from "../lib/tipos";
@@ -43,14 +44,16 @@ export default function Pagina() {
     });
   }, []);
 
-  if (carregando) return <p>Carregando...</p>;
-
   return (
     <>
-      {mensagem && <p className="aviso" role="status">{mensagem}</p>}
-      {supabase && (perfil
-        ? <Agenda perfil={perfil} aoSair={sair} />
-        : <Login aoEntrar={entrar} />)}
+      <Cabecalho nome={perfil?.nome} aoSair={sair} />
+      <main>
+        {carregando && <p>Carregando...</p>}
+        {!carregando && mensagem && <p className="aviso" role="status">{mensagem}</p>}
+        {!carregando && supabase && (perfil
+          ? <Agenda perfil={perfil} />
+          : <Login aoEntrar={entrar} />)}
+      </main>
     </>
   );
 }
