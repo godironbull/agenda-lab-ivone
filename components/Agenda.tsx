@@ -3,10 +3,13 @@
 import { useEffect, useState } from "react";
 import { diaMes, hoje, inicioDaSemana, nomeDoDia, somarDias, TURNOS } from "../lib/agenda";
 import { supabase } from "../lib/supabase";
-import type { Perfil, Recurso, Reserva, Selecao } from "../lib/tipos";
+import type { Recurso, Reserva, Selecao } from "../lib/tipos";
 import JanelaReserva from "./JanelaReserva";
 
-export default function Agenda({ perfil }: { perfil: Perfil }) {
+// O visitante não pode ler a coluna "usuario", por isso as colunas são listadas.
+const COLUNAS = "id,data,turno,aula,recurso,professor,turma,quantidade,serie";
+
+export default function Agenda({ admin }: { admin: boolean }) {
   const [data, setData] = useState(hoje);
   const [turno, setTurno] = useState(Object.keys(TURNOS)[0]);
   const [recursos, setRecursos] = useState<Recurso[]>([]);
@@ -31,7 +34,7 @@ export default function Agenda({ perfil }: { perfil: Perfil }) {
       if (!supabase) return;
       const [lista, daSemana] = await Promise.all([
         supabase.from("recursos").select("*").order("ordem"),
-        supabase.from("reservas").select("*")
+        supabase.from("reservas").select(COLUNAS)
           .gte("data", inicio).lte("data", somarDias(inicio, 6))
           .order("data").order("turno").order("aula"),
       ]);
@@ -62,12 +65,19 @@ export default function Agenda({ perfil }: { perfil: Perfil }) {
 
   const aberto = recursos.find((r) => r.id === recursoAberto);
 
-  const podeCancelar = (r: Reserva) => perfil.admin || r.usuario === perfil.id;
-
   async function cancelar(id: number, pergunta = "Cancelar esta reserva?") {
     if (!supabase || !confirm(pergunta)) return;
     const { error } = await supabase.from("reservas").delete().eq("id", id);
     if (error) alert("Não foi possível cancelar a reserva.");
+    recarregar();
+  }
+
+  // Cancela esta data e as próximas da mesma reserva fixa.
+  async function cancelarFixa(r: Reserva) {
+    if (!supabase || !r.serie) return;
+    if (!confirm(`Cancelar a reserva fixa de ${r.turma} a partir de ${diaMes(r.data)}?`)) return;
+    const { error } = await supabase.from("reservas").delete().eq("serie", r.serie).gte("data", r.data);
+    if (error) alert("Não foi possível cancelar a reserva fixa.");
     recarregar();
   }
 
@@ -78,9 +88,14 @@ export default function Agenda({ perfil }: { perfil: Perfil }) {
     const qtd = recurso.total > 1 ? ` (${r.quantidade})` : "";
     return (
       <li key={r.id}>
-        <span>{`${prefixo}${r.aula}ª aula · ${recurso.nome}${qtd} · ${r.turma} · ${r.professor}`}</span>
-        {podeCancelar(r) && (
-          <button type="button" className="secundario" onClick={() => cancelar(r.id)}>Cancelar</button>
+        <span>{`${prefixo}${r.aula}ª aula · ${recurso.nome}${qtd} · ${r.turma} · ${r.professor}${r.serie ? " · fixa" : ""}`}</span>
+        {admin && (
+          <div className="botoes">
+            <button type="button" className="secundario" onClick={() => cancelar(r.id)}>Cancelar</button>
+            {r.serie && (
+              <button type="button" className="secundario" onClick={() => cancelarFixa(r)}>Cancelar fixa</button>
+            )}
+          </div>
         )}
       </li>
     );
@@ -121,7 +136,9 @@ export default function Agenda({ perfil }: { perfil: Perfil }) {
 
       {reservas && (
         <>
-          <p className="legenda">Toque em um recurso para ver os horários e reservar.</p>
+          <p className="legenda">
+            {admin ? "Toque em um recurso para ver os horários e reservar." : "Toque em um recurso para ver os horários."}
+          </p>
           <div className="grade-recursos">
             {recursos.map((recurso) => {
               const disponiveis = aulas.filter((aula) => livres(recurso, aula) > 0).length;
@@ -154,13 +171,13 @@ export default function Agenda({ perfil }: { perfil: Perfil }) {
                   let texto = "Livre";
                   if (aberto.total > 1) texto = resta > 0 ? `${resta} livres` : "Esgotado";
                   else if (resta <= 0) texto = doHorario(aberto, aula)[0].turma;
-                  // O X cancela a reserva mais recente que este usuário pode cancelar.
-                  const alvo = doHorario(aberto, aula).filter(podeCancelar).sort((x, y) => y.id - x.id)[0];
+                  // O X cancela a reserva mais recente deste horário.
+                  const alvo = admin ? doHorario(aberto, aula).sort((x, y) => y.id - x.id)[0] : undefined;
                   return (
                     <div key={aula} className="slot-aula">
                       <button type="button"
-                        className={resta <= 0 ? "ocupado" : resta < aberto.total ? "parcial" : "livre"}
-                        disabled={resta <= 0 || data < hoje()}
+                        className={`${resta <= 0 ? "ocupado" : resta < aberto.total ? "parcial" : "livre"}${admin ? "" : " consulta"}`}
+                        disabled={!admin || resta <= 0 || data < hoje()}
                         aria-label={`${aberto.nome}, ${aula}ª aula: ${texto}`}
                         onClick={() => setSelecao({ recurso: aberto, aula, livres: resta })}>
                         <span className="aula-nome">{aula}ª aula</span>

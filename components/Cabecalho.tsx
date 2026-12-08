@@ -1,4 +1,6 @@
-export default function Cabecalho({ nome, aoSair }: { nome?: string; aoSair: () => void }) {
+type Props = { nome?: string; aoSair: () => void; mostrarEntrar?: boolean };
+
+export default function Cabecalho({ nome, aoSair, mostrarEntrar }: Props) {
   return (
     <header>
       <div className="topo-conteudo">
@@ -10,6 +12,11 @@ export default function Cabecalho({ nome, aoSair }: { nome?: string; aoSair: () 
             <p>Agendamento de laboratórios e equipamentos</p>
           </div>
         </div>
+        {!nome && mostrarEntrar && (
+          <div className="topo-perfil">
+            <a href="/admin" className="perfil-btn">Entrar como admin</a>
+          </div>
+        )}
         {nome && (
           <div className="topo-perfil">
             <span className="perfil-nome">{nome}</span>

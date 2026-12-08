@@ -22,7 +22,7 @@ export default function Login({ aoEntrar }: { aoEntrar: (id: string) => Promise<
 
   return (
     <form id="login" onSubmit={enviar}>
-      <h2>Entrar</h2>
+      <h2>Acesso do administrador</h2>
       <label>
         E-mail
         <input type="email" required autoComplete="username" value={email}

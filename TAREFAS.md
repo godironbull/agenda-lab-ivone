@@ -27,7 +27,7 @@ Instale o Node.js 22 ou mais novo.
     npm install
     npm run dev
 
-Para ver a agenda, peça ao Gabriel a URL, a chave *publishable* e um usuário,
+Para ver a agenda, peça ao Gabriel a URL e a chave *publishable*,
 e coloque os valores em `.env.local` (modelo em `.env.example`).
 
 ### Como entregar
@@ -38,5 +38,4 @@ e coloque os valores em `.env.local` (modelo em `.env.example`).
 Depois, abra um Pull Request para a `main`.
 
 ## Depois (combinar quem faz)
-- Tela "Minhas reservas"
-- Visão da semana
+- Bloquear sábado e domingo no campo de data

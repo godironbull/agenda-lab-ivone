@@ -6,7 +6,7 @@ export type Reserva = {
   turno: string;
   aula: number;
   recurso: string;
-  usuario: string;
+  serie: string | null;
   professor: string;
   turma: string;
   quantidade: number;

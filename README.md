@@ -6,15 +6,16 @@ Next.js com TypeScript, banco de dados e login no Supabase, publicação na Verc
 ## Acesse o site
 **https://agenda-lab-ivone.vercel.app**
 
-O acesso é feito com e-mail e senha. Para receber um usuário, fale com o administrador.
+Qualquer pessoa pode ver a agenda. Só o administrador cria e cancela reservas,
+entrando em https://agenda-lab-ivone.vercel.app/admin
 
 ## 1. Supabase
 1. Crie um projeto em https://supabase.com.
 2. Abra o **SQL Editor**, cole todo o `supabase/schema.sql` e clique em **Run**.
 3. Em **Authentication**, desative o cadastro de novos usuários (*Allow new users to sign up*).
-4. Em **Authentication > Users**, crie um usuário (e-mail e senha) para cada professor.
-5. Em **Table Editor > perfis**, escreva o nome do professor e marque `ativo`.
-   Para administradores (podem cancelar qualquer reserva), marque também `admin`.
+4. Rode também o `supabase/02-publico-admin.sql` no **SQL Editor**.
+5. Em **Authentication > Users**, crie o usuário do administrador e, em **Table Editor > perfis**,
+   marque `ativo` e `admin`.
 6. Em **Project Settings > API Keys**, copie a chave *publishable* e a URL do projeto.
    Nunca use a chave *secret* / *service_role*.
 
