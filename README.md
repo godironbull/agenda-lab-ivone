@@ -1,12 +1,12 @@
 # Agenda Lab
 
+Agendamento escolar de laboratórios, notebooks, tablets e sala de vídeo.
+Next.js com TypeScript, banco de dados e login no Supabase, publicação na Vercel.
+
 ## Acesse o site
 **https://agenda-lab-ivone.vercel.app**
 
 O acesso é feito com e-mail e senha. Para receber um usuário, fale com o administrador.
-
-Agendamento escolar de laboratórios, notebooks, tablets e sala de vídeo.
-Next.js com TypeScript, banco de dados e login no Supabase, publicação na Vercel.
 
 ## 1. Supabase
 1. Crie um projeto em https://supabase.com.
