@@ -1,36 +1,35 @@
 # Divisão de tarefas
 
 ## Parte 1: Banco de dados e publicação (Gabriel)
-Arquivos: `supabase/`, `config.js`
+Arquivos: `supabase/`, `lib/`, `.env.local` (não vai para o GitHub)
 
 - [ ] Criar o projeto no Supabase e rodar `supabase/schema.sql`
 - [ ] Desativar o cadastro de novos usuários
 - [ ] Criar os usuários (inclusive o do colaborador) e marcar `ativo` em `perfis`
-- [ ] Colocar a URL e a chave *publishable* em `config.js`
-- [ ] Juntar a branch `supabase` na `main`
-- [ ] Publicar na Vercel
+- [ ] Juntar a branch `nextjs` na `main`
+- [ ] Publicar na Vercel com as duas variáveis de ambiente
 
 ## Parte 2: Visual e manual (colaborador)
-Arquivos: `style.css`, `index.html`, `docs/`
+Arquivos: `app/globals.css`, `app/layout.tsx`, `components/`, `public/`, `docs/`
 Branch: `visual`
 
 - [ ] Melhorar o visual da tela de login
 - [ ] Melhorar o visual da agenda e testar no celular
-- [ ] Adicionar o nome e o logo da escola
+- [ ] Adicionar o nome e o logo da escola (imagem em `public/`)
 - [ ] Escrever o manual do professor em `docs/manual.md`
 
-Não altere os `id` do `index.html`: o `app.js` depende deles.
-
 ### Como começar
+Instale o Node.js 22 ou mais novo.
+
     git clone https://github.com/gabrielescola22/agenda-lab.git
     cd agenda-lab
-    git checkout supabase
+    git checkout nextjs
     git checkout -b visual
+    npm install
+    npm run dev
 
-### Como ver as telas antes de o Supabase estar pronto
-No `index.html`, apague temporariamente a palavra `hidden` de `<form id="login" hidden>`
-ou de `<div id="agenda" hidden>`. Coloque de volta antes do commit.
-A tabela aparece vazia até o Supabase ser configurado.
+Para ver a agenda, peça ao Gabriel a URL, a chave *publishable* e um usuário,
+e coloque os valores em `.env.local` (modelo em `.env.example`).
 
 ### Como entregar
     git add .
