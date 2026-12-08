@@ -1,0 +1,56 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Agenda from "../components/Agenda";
+import Login from "../components/Login";
+import { supabase } from "../lib/supabase";
+import type { Perfil } from "../lib/tipos";
+
+export default function Pagina() {
+  const [perfil, setPerfil] = useState<Perfil | null>(null);
+  const [carregando, setCarregando] = useState(true);
+  const [mensagem, setMensagem] = useState("");
+
+  async function entrar(id: string) {
+    if (!supabase) return;
+    const { data, error } = await supabase.from("perfis").select("*").eq("id", id).maybeSingle();
+    const meu = data as Perfil | null;
+    if (error || !meu?.ativo) {
+      setMensagem(error
+        ? "Erro ao conectar ao banco de dados."
+        : "Seu acesso ainda não foi liberado. Fale com o administrador.");
+      await supabase.auth.signOut({ scope: "local" });
+      return;
+    }
+    setMensagem("");
+    setPerfil(meu);
+  }
+
+  async function sair() {
+    await supabase?.auth.signOut({ scope: "local" });
+    setPerfil(null);
+  }
+
+  useEffect(() => {
+    if (!supabase) {
+      setMensagem("Falta configurar o Supabase: defina as variáveis de ambiente (veja o README).");
+      setCarregando(false);
+      return;
+    }
+    supabase.auth.getSession().then(async ({ data }) => {
+      if (data.session) await entrar(data.session.user.id);
+      setCarregando(false);
+    });
+  }, []);
+
+  if (carregando) return <p>Carregando...</p>;
+
+  return (
+    <>
+      {mensagem && <p className="aviso" role="status">{mensagem}</p>}
+      {supabase && (perfil
+        ? <Agenda perfil={perfil} aoSair={sair} />
+        : <Login aoEntrar={entrar} />)}
+    </>
+  );
+}

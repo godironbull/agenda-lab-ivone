@@ -26,3 +26,7 @@ dialog::backdrop { background: rgb(0 0 0 / .45); }
 dialog label { margin-bottom: 12px; }
 #erro { color: #8a1c1c; }
 .botoes { display: flex; justify-content: flex-end; gap: 8px; }
+.aviso[hidden] { display: none; }
+#login { max-width: 340px; margin: 24px auto; display: flex; flex-direction: column; gap: 12px; }
+#login[hidden] { display: none; }
+.usuario { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-bottom: 12px; }
