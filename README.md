@@ -15,7 +15,7 @@ Next.js com TypeScript, banco de dados e login no Supabase, publicação na Verc
 
 ## 2. Vercel
 1. Em https://vercel.com, entre com o GitHub e clique em **Add New > Project**.
-2. Importe `agenda-lab`. O *Framework Preset* deve ser **Next.js**.
+2. Importe `agenda-lab-ivone`. O *Framework Preset* deve ser **Next.js**.
 3. Em **Environment Variables**, adicione:
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
