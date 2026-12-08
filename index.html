@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="topo-marca">
+      <img src="logo-cic.jpg" alt="Logo do Colégio Estadual Profª Ivone Soares Castanharo" class="logo">
+      <div class="topo-texto">
+        <span class="escola">Colégio Estadual Profª Ivone Soares Castanharo</span>
+        <h1>Agenda Lab</h1>
+        <p>Agendamento de laboratórios e equipamentos</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <p class="aviso">Versão de demonstração: as reservas ficam salvas apenas neste navegador.</p>
+
+    <div class="filtros">
+      <label>Data <input type="date" id="data"></label>
+      <label>Turno <select id="turno"></select></label>
+    </div>
+
+    <div id="dias-semana" class="grade-dias"></div>
+    <p class="legenda">Toque em um recurso para ver os horários e reservar.</p>
+    <div id="grade" class="grade-recursos"></div>
+    <div id="horarios-recurso" class="painel-horarios" hidden></div>
+
+    <h2>Reservas do dia</h2>
+    <ul id="lista"></ul>
+
+    <h2 id="titulo-semana">Agendamentos da semana</h2>
+    <ul id="lista-semana"></ul>
+  </main>
+
+  <dialog id="janela">
+    <form id="formulario" method="dialog">
+      <h2>Nova reserva</h2>
+      <p id="resumo"></p>
+      <label>Professor(a) <input id="professor" required maxlength="60"></label>
+      <label>Turma <input id="turma" required maxlength="30" placeholder="Ex.: 7º B"></label>
+      <label id="campoQtd">Quantidade <input type="number" id="quantidade" min="1"></label>
+      <p id="erro" role="alert"></p>
+      <div class="botoes">
+        <button type="button" id="fechar" class="secundario">Voltar</button>
+        <button type="submit">Reservar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

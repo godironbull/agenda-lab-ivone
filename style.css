@@ -1,0 +1,582 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f4f6f8;
+  color: #1c2733;
+  line-height: 1.4;
+}
+
+header {
+  background: #14466b;
+  color: #fff;
+  padding: 18px 16px;
+}
+
+.topo-marca {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 50%;
+  padding: 3px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+}
+
+.topo-texto {
+  text-align: left;
+}
+
+.escola {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.92;
+  margin-bottom: 2px;
+}
+
+header h1,
+header p {
+  margin: 0;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+header p {
+  font-size: 0.92rem;
+  opacity: 0.9;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.aviso {
+  margin: 0 0 14px;
+  background: #fff4d6;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+label[hidden] {
+  display: none;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #b8c4cf;
+}
+
+input,
+select {
+  background: #fff;
+  color: #1c2733;
+}
+
+button {
+  cursor: pointer;
+  background: #14466b;
+  color: #fff;
+  border-color: transparent;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.secundario {
+  background: #fff;
+  color: #14466b;
+  border-color: #14466b;
+}
+
+.grade-dias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+button.dia-btn {
+  background: #fff;
+  color: #1c2733;
+  border: 1px solid #d5dfe8;
+  border-radius: 8px;
+  padding: 7px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  line-height: 1.2;
+}
+
+button.dia-btn:hover {
+  border-color: #14466b;
+}
+
+button.dia-btn.ativo {
+  background: #14466b;
+  color: #fff;
+  border-color: #14466b;
+}
+
+button.dia-btn.passado:not(.ativo) {
+  opacity: 0.6;
+}
+
+.dia-nome {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.dia-data {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.dia-qtd {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #e8eff5;
+  color: #14466b;
+}
+
+button.dia-btn.ativo .dia-qtd {
+  background: rgb(255 255 255 / 0.22);
+  color: #fff;
+}
+
+.legenda {
+  margin: 12px 0 8px;
+  font-size: 0.92rem;
+}
+
+.grade-recursos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+button.card-recurso {
+  background: #fff;
+  color: #1c2733;
+  border: 1px solid #d5dfe8;
+  border-radius: 10px;
+  padding: 12px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+button.card-recurso:hover {
+  border-color: #14466b;
+  box-shadow: 0 3px 10px rgb(20 70 107 / 0.1);
+}
+
+button.card-recurso.ativo {
+  border: 2px solid #14466b;
+  background: #f0f5f9;
+}
+
+.card-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.card-topo h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  color: #14466b;
+}
+
+.badge-total {
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: #e8eff5;
+  color: #14466b;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.card-status {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  align-self: flex-start;
+}
+
+.card-status.livre {
+  background: #dcf3e3;
+  color: #14532d;
+}
+
+.card-status.parcial {
+  background: #fff0c2;
+  color: #6b4e00;
+}
+
+.card-status.ocupado {
+  background: #fbdcdc;
+  color: #8a1c1c;
+}
+
+.painel-horarios {
+  margin-top: 12px;
+  background: #fff;
+  border: 1px solid #d5dfe8;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.painel-horarios[hidden] {
+  display: none;
+}
+
+.painel-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.painel-topo h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #14466b;
+}
+
+.painel-topo button {
+  padding: 5px 10px;
+  font-size: 0.84rem;
+}
+
+.grade-aulas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.grade-aulas button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 7px 4px;
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
+
+.aula-nome {
+  font-size: 0.74rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.aula-status {
+  font-weight: 700;
+}
+
+button.livre {
+  background: #dcf3e3;
+  color: #14532d;
+}
+
+button.parcial {
+  background: #fff0c2;
+  color: #6b4e00;
+}
+
+button.ocupado {
+  background: #fbdcdc;
+  color: #8a1c1c;
+}
+
+h2 {
+  margin: 18px 0 10px;
+  font-size: 1.2rem;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+}
+
+dialog {
+  border: 0;
+  border-radius: 12px;
+  width: min(380px, 92vw);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+dialog label {
+  margin-bottom: 12px;
+}
+
+#erro {
+  color: #8a1c1c;
+}
+
+.botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  header {
+    padding: 12px;
+  }
+
+  .topo-marca {
+    gap: 10px;
+  }
+
+  .logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .escola {
+    font-size: 0.76rem;
+  }
+
+  header h1 {
+    font-size: 1.25rem;
+  }
+
+  header p {
+    font-size: 0.82rem;
+  }
+
+  main {
+    padding: 10px;
+  }
+
+  .aviso {
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    font-size: 0.84rem;
+  }
+
+  .filtros {
+    gap: 8px;
+  }
+
+  .filtros label {
+    flex: 1 1 130px;
+    font-size: 0.84rem;
+  }
+
+  .filtros input,
+  .filtros select {
+    padding: 6px 8px;
+    font-size: 0.88rem;
+  }
+
+  .grade-dias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+button.dia-btn {
+  background: #fff;
+  color: #1c2733;
+  border: 1px solid #d5dfe8;
+  border-radius: 8px;
+  padding: 7px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  line-height: 1.2;
+}
+
+button.dia-btn:hover {
+  border-color: #14466b;
+}
+
+button.dia-btn.ativo {
+  background: #14466b;
+  color: #fff;
+  border-color: #14466b;
+}
+
+button.dia-btn.passado:not(.ativo) {
+  opacity: 0.6;
+}
+
+.dia-nome {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.dia-data {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.dia-qtd {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #e8eff5;
+  color: #14466b;
+}
+
+button.dia-btn.ativo .dia-qtd {
+  background: rgb(255 255 255 / 0.22);
+  color: #fff;
+}
+
+.legenda {
+    margin: 10px 0 6px;
+    font-size: 0.84rem;
+  }
+
+  .grade-dias {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    margin-top: 8px;
+  }
+
+  button.dia-btn {
+    padding: 6px 4px;
+  }
+
+  .dia-nome {
+    font-size: 0.72rem;
+  }
+
+  .dia-data {
+    font-size: 0.78rem;
+  }
+
+  .grade-recursos {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  button.card-recurso {
+    padding: 9px;
+    gap: 6px;
+  }
+
+  .card-topo h3 {
+    font-size: 0.88rem;
+  }
+
+  .badge-total {
+    font-size: 0.68rem;
+    padding: 2px 5px;
+  }
+
+  .card-status {
+    font-size: 0.72rem;
+    padding: 2px 6px;
+  }
+
+  .painel-horarios {
+    margin-top: 8px;
+    padding: 9px;
+  }
+
+  .grade-aulas {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .grade-aulas button {
+    padding: 6px 4px;
+    font-size: 0.78rem;
+  }
+
+  .aula-nome {
+    font-size: 0.7rem;
+  }
+
+  h2 {
+    margin: 14px 0 8px;
+    font-size: 1.08rem;
+  }
+
+  li {
+    padding: 8px 10px;
+    gap: 8px;
+    font-size: 0.86rem;
+  }
+
+  li button {
+    padding: 6px 10px;
+    font-size: 0.82rem;
+  }
+}
